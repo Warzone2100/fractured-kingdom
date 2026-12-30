@@ -722,7 +722,7 @@ function __camTacticsTickForGroup(group)
 			let weapon;
 			if (__HAS_WEAPON)
 			{
-				weapon = camGetCompStats(droid.weapons[0].fullname, "Weapon");
+				weapon = camGetCompStats(droid.weapons[0].id, "Weapon");
 			}
 			let closeBy = enumRange(droid.x, droid.y, __camScanRange(gi.order, droid), ALL_PLAYERS, __TRACK).filter((obj) => (
 				obj.type !== FEATURE && !allianceExistsBetween(droid.player, obj.player)

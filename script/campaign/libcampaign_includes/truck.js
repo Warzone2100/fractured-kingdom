@@ -118,7 +118,7 @@ function camTruckObsoleteStructure(player, obsoleteStruct, newStruct, noObsolete
 			if (!camDef(noObsolete) || !noObsolete)
 			{
 				// Add the obsolete structure to the obsolete list
-				ti.obset.push(camGetCompNameFromId(obsoleteStruct, "Building"));
+				ti.obset.push(obsoleteStruct);
 				ti.obset = camRemoveDuplicates(ti.obset);
 				ti.checkForObsolete = true;
 			}
@@ -255,8 +255,7 @@ function camAreaToStructSet(area, player)
 
 	for (const structure of structures)
 	{
-		// Note: The spelling of ".Id" instead of ".id" here is correct!
-		structSet.push({stat: camGetCompStats(structure.name, "Building").Id, 
+		structSet.push({stat: structure.statId,
 			x: structure.x, y: structure.y, 
 			rot: (structure.direction > 2) ? (structure.direction - 1) : structure.direction, // HACK: Structure directions seem to increase by one after 180 degrees?
 			mods: structure.modules});
@@ -466,7 +465,8 @@ function __camTruckTick()
 
 				for (let k = 0; k < obsoleteSet.length; k++)
 				{
-					if (structure.name === obsoleteSet[k])
+					// Saves from before 4.8 have names in this list
+					if (structure.statId === obsoleteSet[k] || structure.name === obsoleteSet[k])
 					{
 						// There's a structure here that matches an obsolete template
 						// Demolish it.
