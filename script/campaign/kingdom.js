@@ -25,13 +25,13 @@ function eventStructureBuilt(struct, droid)
 		}
 	}
 
-	if (struct.name === _("VTOL Radar Tower") || struct.name === _("VTOL CB Tower"))
+	if (struct.name === "VTOL Radar Tower" || struct.name === "VTOL CB Tower")
 	{
 		// The Coalition have built a new VTOL Tower
 		gameState.coalitionVTOLTowers = enumStruct(CAM_THE_COALITION, "Sys-VTOL-RadarTower01").concat(
 			enumStruct(CAM_THE_COALITION, "Sys-VTOL-CB-Tower01"));
 	}
-	if (struct.name === _("Collective VTOL Radar Tower") || struct.name === _("Collective VTOL CB Tower"))
+	if (struct.name === "Collective VTOL Radar Tower" || struct.name === "Collective VTOL CB Tower")
 	{
 		// The Royalists have built a new VTOL Tower
 		gameState.royalistVTOLTowers = enumStruct(CAM_ROYALISTS, "Sys-CO-VTOL-RadarTower01").concat(
@@ -435,7 +435,7 @@ function eventDestroyed(obj)
 		{
 			achievementMessage("Interceptor", "Shoot down a VTOL with another VTOL");
 		}
-		else if (obj.type === STRUCTURE && (obj.name === _("Collective Cannon Fortress") || obj.name === _("Collective Heavy Rocket Bastion")))
+		else if (obj.type === STRUCTURE && (obj.name === "Collective Cannon Fortress" || obj.name === "Collective Heavy Rocket Bastion"))
 		{
 			// Note, this achievement is granted even if an ally gets the kill
 			achievementMessage("The Bigger They Are...", "Destroy a Royalist Fortress");
@@ -553,7 +553,7 @@ function eventDestroyed(obj)
 	{
 		if (VICTIM_PLAYER === CAM_THE_COALITION)
 		{
-			if (obj.name === _("VTOL Radar Tower") || obj.name === _("VTOL CB Tower"))
+			if (obj.name === "VTOL Radar Tower" || obj.name === "VTOL CB Tower")
 			{
 				// The Coalition have lost a VTOL Tower
 				gameState.coalitionVTOLTowers = enumStruct(CAM_THE_COALITION, "Sys-VTOL-RadarTower01").concat(
@@ -574,7 +574,7 @@ function eventDestroyed(obj)
 		
 		if (VICTIM_PLAYER === CAM_ROYALISTS)
 		{
-			if (obj.name === _("Collective VTOL Radar Tower") || obj.name === _("Collective VTOL CB Tower"))
+			if (obj.name === "Collective VTOL Radar Tower" || obj.name === "Collective VTOL CB Tower")
 			{
 				// The Royalists have lost a VTOL Tower
 				gameState.royalistVTOLTowers = enumStruct(CAM_ROYALISTS, "Sys-CO-VTOL-RadarTower01").concat(

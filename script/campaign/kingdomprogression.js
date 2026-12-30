@@ -730,7 +730,7 @@ function expandMap()
 			});
 			for (const struct of structs)
 			{
-				if (struct.name === _("Collective Heavy Machinegun Bunker"))
+				if (struct.name === "Collective Heavy Machinegun Bunker")
 				{
 					camSafeRemoveObject(struct);
 				}
@@ -3676,18 +3676,18 @@ function forgivableStruct(structName, player)
 	{
 		case CAM_THE_RESISTANCE:
 			// Stuff found outside of the main Resistance base
-			forgivables = [_("Twin Machinegun Guard Tower"), _("Tank Traps"), _("Oil Derrick")];
+			forgivables = ["Twin Machinegun Guard Tower", "Tank Traps", "Oil Derrick"];
 			break;
 		case CAM_AMPHOS:
 			// Stuff that can trigger a CB attack
-			forgivables = [_("Mini-Rocket Battery"), _("Ripple Rocket Battery")];
+			forgivables = ["Mini-Rocket Battery", "Ripple Rocket Battery"];
 			break;
 		case CAM_HELLRAISERS:
 			// The only unforgivable structures to the Hellraisers are base 
 			// structures, excluding Oil Derricks
 			const unforgivables = [
-			_("Factory"), _("Cyborg Factory"), _("Command Center"),
-			_("Power Generator"), _("Research Facility"), _("Repair Facility")];
+			"Factory", "Cyborg Factory", "Command Center",
+			"Power Generator", "Research Facility", "Repair Facility"];
 
 			for (let i = 0; i < unforgivables.length; i++)
 			{
@@ -3698,11 +3698,11 @@ function forgivableStruct(structName, player)
 			return true;
 		case CAM_THE_COALITION:
 			// Stuff that can trigger a CB attack
-			forgivables = [_("Mortar Pit"), _("Bombard Pit"), _("Howitzer Emplacement")];
+			forgivables = ["Mortar Pit", "Bombard Pit", "Howitzer Emplacement"];
 			break;
 		case CAM_ROYALISTS:
 			// Stuff that can trigger a CB attack
-			forgivables = [_("Pepperpot Pit"), _("Ripple Rocket Battery"), _("Howitzer Emplacement")];
+			forgivables = ["Pepperpot Pit", "Ripple Rocket Battery", "Howitzer Emplacement"];
 			break;
 		default:
 			break;
