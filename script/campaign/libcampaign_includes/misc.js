@@ -749,29 +749,29 @@ function camArrayReplaceWith(array, item1, item2)
 //;; Returns stats about the given component from the global Stats data structure.
 //;; If a player is provided, look up stats from their specified Upgrades structure,
 //;; which contains stats that can be modified through research upgrades.
-//;; For example, `camGetCompStats("Lancer", "Weapon", CAM_HUMAN_PLAYER)` can be used
+//;; For example, `camGetCompStats("Rocket-LtA-T", "Weapon", CAM_HUMAN_PLAYER)` can be used
 //;; to get the current stats of the player's Lancer rockets.
 //;; ```compType``` can be "Body", "Brain", "Building", "Construct", "ECM", "Propulsion",
 //;; "Repair", "Sensor" or "Weapon".
 //;;
-//;; @param {string} compName
+//;; @param {string} compId
 //;; @param {string} compType
 //;; @param {number} playerId
 //;; @returns {Object}
 //;;
-function camGetCompStats(compName, compType, playerId)
+function camGetCompStats(compId, compType, playerId)
 {
 	if (camDef(playerId))
 	{
-		return Upgrades[playerId][compType][compName];
+		return Upgrades[playerId][compType][compId];
 	}
 	else
 	{
-		return Stats[compType][compName];
+		return Stats[compType][compId];
 	}
 }
 
-//;; Returns the external name of a component from it's internal ID name.
+//;; Returns the untranslated name of a component. Only use this for text that the player sees.
 //;; For example, `camGetCompNameFromId("Rocket-LtA-T", "Weapon")` returns "Lancer".
 //;;
 //;; @param {string} compId
@@ -780,15 +780,8 @@ function camGetCompStats(compName, compType, playerId)
 //;;
 function camGetCompNameFromId(compId, compType)
 {
-	// FIXME: O(n) lookup here
-	const compList = Stats[compType];
-	for (let compName in compList)
-	{
-		if (compList[compName].Id === compId)
-		{
-			return compName;
-		}
-	}	
+	const stats = Stats[compType][compId];
+	return camDef(stats) ? stats.FullName : undefined;
 }
 
 //;; Simple wrapper for enumStruct. Allows the use of ALL_PLAYERS.
